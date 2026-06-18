@@ -1,0 +1,691 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Pierogi Unicycle: Understanding Over-Optimization in Business Organizations</title>
+  <!-- Essential CDN Libraries -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: 'hsl(20, 90%, 95%)',
+              100: 'hsl(20, 90%, 85%)',
+              200: 'hsl(20, 90%, 75%)',
+              300: 'hsl(20, 90%, 65%)',
+              400: 'hsl(20, 90%, 55%)',
+              500: 'hsl(20, 90%, 50%)',
+              600: 'hsl(20, 90%, 45%)',
+              700: 'hsl(20, 90%, 35%)',
+              800: 'hsl(20, 90%, 25%)',
+              900: 'hsl(20, 90%, 15%)'
+            },
+            accent: {
+              50: 'hsl(50, 85%, 95%)',
+              100: 'hsl(50, 85%, 85%)',
+              200: 'hsl(50, 85%, 75%)',
+              300: 'hsl(50, 85%, 65%)',
+              400: 'hsl(50, 85%, 60%)',
+              500: 'hsl(50, 85%, 55%)',
+              600: 'hsl(50, 85%, 50%)',
+              700: 'hsl(50, 85%, 40%)',
+              800: 'hsl(50, 85%, 30%)',
+              900: 'hsl(50, 85%, 20%)'
+            }
+          }
+        }
+      }
+    }</script>
+<script defer="" src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <!-- Preline UI Components -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/preline@2.0.3/dist/preline.min.css">
+<script defer="" src="https://cdn.jsdelivr.net/npm/preline@2.0.3/dist/preline.js"></script>
+  <!-- Micro-interactions & Custom Styles -->
+<style>html { 
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px; /* Account for fixed header */
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+    .btn-interactive {
+      transition: all 0.2s ease-out;
+    }
+    .btn-interactive:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+    .btn-interactive:active {
+      transform: scale(0.95);
+    }
+    .card-interactive {
+      transition: all 0.3s ease-out;
+      border: 1px solid transparent;
+      --border-lightness: 40%;
+    }
+    .dark .card-interactive {
+      --border-lightness: 60%;
+    }
+    .card-interactive:hover {
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      filter: brightness(0.98);
+    }
+    /* Primary colored cards */
+    .card-interactive[class*="primary"]:hover,
+    .card-interactive[class*="white"]:hover,
+    .card-interactive[class*="gray-"]:hover {
+      border-color: hsl(20, 90%, var(--border-lightness));
+    }
+    /* Accent colored cards */
+    .card-interactive[class*="accent"]:hover {
+      border-color: hsl(50, 85%, var(--border-lightness));
+    }
+    .dark .card-interactive:hover {
+      filter: brightness(1.05);
+    }
+    /* Mobile menu styles */
+    .mobile-menu {
+      transform: translateX(-100%);
+      transition: transform 0.3s ease-in-out;
+    }
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+    /* Navigation active state */
+    .nav-link.active {
+      color: hsl(20, 90%, 50%);
+      font-weight: 600;
+    }
+    .dark .nav-link.active {
+      color: hsl(20, 90%, 65%);
+    }</style>
+<script>function toggleDarkMode() {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      document.getElementById('sunIcon').style.display = isDark ? 'block' : 'none';
+      document.getElementById('moonIcon').style.display = isDark ? 'none' : 'block';
+    }
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('open');
+    }
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.remove('open');
+    }
+    // Update active navigation link based on scroll position
+    function updateActiveNav() {
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      let currentSection = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        const sectionHeight = section.clientHeight;
+        if (window.pageYOffset >= sectionTop && window.pageYOffset < sectionTop + sectionHeight) {
+          currentSection = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentSection}`) {
+          link.classList.add('active');
+        }
+      });
+    }</script>
+  <!-- Progress Bar -->
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar"></div>
+  <!-- Floating Header -->
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-gray-50/95 dark:bg-gray-900/95 border-b border-primary-500/20 dark:border-primary-600/20 shadow-sm">
+  <div class="max-w-7xl mx-auto px-6 py-4">
+    <div class="flex items-center justify-between">
+      <a href="#home" class="text-xl md:text-2xl font-bold text-primary-700 dark:text-primary-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">The Pierogi Unicycle</a>
+        <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center space-x-6">
+        <a href="#home" class="nav-link text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Home</a>
+        <a href="#framework" class="nav-link text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Framework</a>
+        <a href="#case-studies" class="nav-link text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Case Studies</a>
+        <a href="#diagnostics" class="nav-link text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Diagnostics</a>
+        <a href="#leadership" class="nav-link text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Leadership</a>
+        <a href="#tools" class="nav-link text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Tools</a>
+        <a href="#conclusion" class="nav-link text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Conclusion</a>
+      </nav>
+      <div class="flex items-center space-x-4">
+        <button onclick="toggleDarkMode()" class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all" aria-label="Toggle dark mode">
+          <i data-lucide="sun" id="sunIcon" class="w-5 h-5"></i>
+          <i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display:none"></i>
+        </button>
+          <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all" aria-label="Toggle mobile menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+  <!-- Mobile Menu Overlay -->
+<div id="mobileMenu" class="mobile-menu fixed inset-0 z-40 bg-gray-50/98 dark:bg-gray-900/98 backdrop-blur-lg lg:hidden">
+  <div class="flex flex-col h-full pt-20 px-6">
+    <div class="flex justify-end mb-8">
+      <button onclick="closeMobileMenu()" class="p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300" aria-label="Close mobile menu">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+    </div>
+    <nav class="flex flex-col space-y-6">
+      <a href="#home" onclick="closeMobileMenu()" class="text-xl font-semibold text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Home</a>
+      <a href="#framework" onclick="closeMobileMenu()" class="text-xl font-semibold text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Framework</a>
+      <a href="#case-studies" onclick="closeMobileMenu()" class="text-xl font-semibold text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Case Studies</a>
+      <a href="#diagnostics" onclick="closeMobileMenu()" class="text-xl font-semibold text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Diagnostics</a>
+      <a href="#leadership" onclick="closeMobileMenu()" class="text-xl font-semibold text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Leadership</a>
+      <a href="#tools" onclick="closeMobileMenu()" class="text-xl font-semibold text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Tools</a>
+      <a href="#conclusion" onclick="closeMobileMenu()" class="text-xl font-semibold text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Conclusion</a>
+    </nav>
+  </div>
+</div>
+  <!-- Main Content -->
+<main class="min-h-screen"><!-- Hero Section -->
+  <section id="home" class="pt-32 pb-20 bg-primary-50/50 dark:bg-gray-900" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300">The Pierogi Unicycle</h2>
+        <p class="text-xl text-gray-700 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">Understanding Over-Optimization in Business Organizations Through a Human-Centered Lens</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8 items-center mt-16">
+        <div class="space-y-6">
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed" data-ref="https://www.linkedin.com/pulse/dark-side-efficiency-how-over-optimization-can-hurt-quiroz-yanez-z2cpe|1">While efficiency is crucial for business success, over-optimization can have unintended consequences that hurt customer satisfaction and organizational health. This research explores the risks and consequences of excessive focus on singular metrics that can undermine human value and organizational sustainability.</p>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed" data-ref="https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/organizational-health-is-still-the-key-to-long-term-performance|4">
+              <i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                Organizational health is the strongest predictor of value creation and a critical factor in sustained competitive advantage.
+            </p>
+          </div>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed" data-ref="https://ecampusontario.pressbooks.pub/educationleadershipmanagement/chapter/1-5-use-of-metaphors-to-understand-organizational-complexity/|15">Metaphors can be used to understand organizational complexity by how companies interact within the specific structures, providing a lens to examine the delicate balance between efficiency and human-centered practices.</p>
+        </div>
+        <img src="https://cdn.qwenlm.ai/b99e6e65-a94a-4750-a10e-39d56cee7bbe/d925deda-ebcb-4f88-985f-344efa29fbd8/71ecab32-2ed3-4934-8ba8-a6634c0c1d40.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiYjk5ZTZlNjUtYTk0YS00NzUwLWExMGUtMzlkNTZjZWU3YmJlIiwicmVzb3VyY2VfaWQiOiJkOTI1ZGVkYS1lYmNiLTRmODgtOTg1Zi0zNDRlZmEyOWZiZDgiLCJyZXNvdXJjZV9jaGF0X2lkIjpudWxsfQ.UXvM4jTcryM_qDapg2cLhN5tGsKk0R6MWXAokQG7RMY" alt="A whimsical conceptual illustration showing a person riding a unicycle shaped like a pierogi (golden brown circular pastry with visible filling pattern) on a cobblestone path. The rider wears a business suit jacket over casual clothes, representing a corporate professional. The pierogi-unicycle has a single wheel and handlebars, with the pierogi's golden-brown surface reflecting warm light. Behind the rider, a city skyline silhouette appears in the distance with office buildings featuring geometric windows and rooftop structures. The scene uses warm orange hues (hex #FF6B35) for the pierogi and primary accent, complemented by golden yellow tones (hex #FFD700) for highlights and shadows. The cobblestones are rendered in muted beige-gray tones (hex #D4C4A8). Soft ambient lighting creates gentle shadows beneath the unicycle. The composition emphasizes the metaphor of balancing on a single point of focus (the unicycle) while navigating a complex urban environment, symbolizing the challenge of maintaining organizational health while pursuing narrow optimization goals." class="w-full rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
+      </div>
+    </div>
+  </section>
+    <!-- Framework Section -->
+  <section id="framework" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300" data-ref="https://pmc.ncbi.nlm.nih.gov/articles/PMC12705562/|2">The Five Dimensions of Organizational Health Framework</h2>
+      <p class="text-gray-700 dark:text-gray-300 mb-10 leading-relaxed">The Balanced Organization Framework integrates eight interrelated dimensions into a cohesive model for assessing and improving organizational health. These dimensions provide a comprehensive diagnostic tool for identifying imbalances caused by over-optimization.</p>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <div class="flex items-center space-x-4 mb-4">
+            <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="eye" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300" data-ref="https://pmc.ncbi.nlm.nih.gov/articles/PMC12705562/|2">Awareness</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300">The ability to perceive and understand internal and external environments, recognizing opportunities and threats that may impact organizational performance.</p>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <div class="flex items-center space-x-4 mb-4">
+            <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="users" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300" data-ref="https://pmc.ncbi.nlm.nih.gov/articles/PMC12705562/|2">Relations</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300">The quality of connections and interactions within the organization and with external stakeholders, fostering collaboration and trust.</p>
+        </div>
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <div class="flex items-center space-x-4 mb-4">
+            <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="heart" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300" data-ref="https://pmc.ncbi.nlm.nih.gov/articles/PMC12705562/|2">Appreciation</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300">Recognizing and valuing contributions, creating an environment where employees feel seen and acknowledged for their efforts.</p>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <div class="flex items-center space-x-4 mb-4">
+            <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="message-square" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300" data-ref="https://pmc.ncbi.nlm.nih.gov/articles/PMC12705562/|2">Internal Communication</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300">Clear, consistent, and transparent communication channels that facilitate information flow and alignment across all levels.</p>
+        </div>
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <div class="flex items-center space-x-4 mb-4">
+            <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="zap" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300" data-ref="https://pmc.ncbi.nlm.nih.gov/articles/PMC12705562/|2">Engagement</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300">Active participation and emotional commitment to organizational goals, driving performance and innovation.</p>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <div class="flex items-center space-x-4 mb-4">
+            <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="user-check" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300" data-ref="https://pmc.ncbi.nlm.nih.gov/articles/PMC12705562/|2">Persona</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300">The authentic identity and values that define the organization's character and guide decision-making processes.</p>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-amber-500 bg-amber-50/40 dark:bg-amber-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-amber-900 dark:text-amber-100 leading-relaxed" data-ref="https://www.linkedin.com/top-content/recruitment-hr/employee-retention-strategies/strategies-for-creating-a-human-centric-workplace/|8">
+          <i data-lucide="circle-alert" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+            Warning: Over-optimization can erode these foundational dimensions, creating an imbalanced organization vulnerable to systemic failures.
+        </p>
+      </div>
+    </div>
+  </section>
+    <!-- Case Studies Section -->
+  <section id="case-studies" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">Real-World Case Studies: When Optimization Goes Wrong</h2>
+      <p class="text-gray-700 dark:text-gray-300 mb-10 leading-relaxed">The following case studies demonstrate how over-optimization can lead to catastrophic failures, highlighting the importance of maintaining balance across organizational dimensions.</p>
+      <div class="hs-accordion-group space-y-4"><!-- Southwest Airlines Case Study -->
+        <div class="hs-accordion card-interactive bg-white/80 backdrop-blur-sm dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+          <button class="hs-accordion-toggle w-full flex justify-between items-center p-4 text-left hover:bg-primary-50 dark:hover:bg-gray-700/50 transition-colors rounded-xl" id="hs-case-1">
+            <div class="flex items-center space-x-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+                <i data-lucide="plane" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+              </div>
+              <span class="font-semibold text-lg text-primary-700 dark:text-primary-300">Southwest Airlines Holiday Meltdown (2022)</span>
+            </div>
+            <i data-lucide="chevron-down" class="hs-accordion-active:rotate-180 transition-transform duration-300 w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+          </button>
+          <div id="hs-collapse-case-1" class="hs-accordion-content hidden w-full overflow-hidden transition-[height] duration-300" aria-labelledby="hs-case-1">
+            <div class="p-6 pt-0 space-y-4">
+              <p class="text-gray-700 dark:text-gray-300" data-ref="https://www.icas.org/icas_archive/icas2024/data/papers/icas2024_0782_paper.pdf|41">Southwest Airlines executives pointed to several reasons for the disruption, including lack of necessary equipment for sustainable operations. The scheduling crisis resulted in approximately
+                <span class="mx-1 px-1.5 py-0.5 rounded-md bg-primary-100 dark:bg-primary-900/30 text-primary-800 dark:text-primary-300 font-semibold text-sm">15,000 flight cancellations</span>.
+              </p>
+              <p class="text-gray-700 dark:text-gray-300" data-ref="https://www.sec.gov/Archives/edgar/data/92380/000092189524001837/ex1todfan14a10168307_081324.pdf|43">Southwest's operational meltdown stranded
+                <span class="mx-1 px-1.5 py-0.5 rounded-md bg-primary-100 dark:bg-primary-900/30 text-primary-800 dark:text-primary-300 font-semibold text-sm">2 million customers</span>
+                  over the holidays and drove
+                <span class="mx-1 px-1.5 py-0.5 rounded-md bg-primary-100 dark:bg-primary-900/30 text-primary-800 dark:text-primary-300 font-semibold text-sm">30%+</span>
+                  share price underperformance relative to peers over 2 months.
+              </p>
+              <p class="text-gray-700 dark:text-gray-300" data-ref="https://www.linkedin.com/posts/navarun_indigo-today-southwest-yesterday-if-you-activity-7402753632997289984-wZoz|59">The airline's legacy scheduling software couldn't keep up. What should have been a manageable disruption became a complete meltdown. Dispatchers had to match flights manually, revealing the fragility of over-optimized systems.</p>
+              <div class="pl-4 pr-3 py-3 border-l-4 border-amber-500 bg-amber-50/40 dark:bg-amber-900/30 rounded-r-lg">
+                <p class="text-sm font-medium text-amber-900 dark:text-amber-100 leading-relaxed" data-ref="https://liveandletsfly.com/influential-captain-accuses-southwest-airlines-of-pride-and-avarice-predicts-total-collapse/|60">
+                  <i data-lucide="triangle-alert" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                    Southwest Airlines pilots blame the meltdown on "pride" and "avarice" by management and predict total collapse if changes are not made.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+          <!-- Wells Fargo Case Study -->
+        <div class="hs-accordion card-interactive bg-white/80 backdrop-blur-sm dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+          <button class="hs-accordion-toggle w-full flex justify-between items-center p-4 text-left hover:bg-primary-50 dark:hover:bg-gray-700/50 transition-colors rounded-xl" id="hs-case-2">
+            <div class="flex items-center space-x-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+                <i data-lucide="dollar-sign" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+              </div>
+              <span class="font-semibold text-lg text-primary-700 dark:text-primary-300">Wells Fargo Account Fraud Scandal</span>
+            </div>
+            <i data-lucide="chevron-down" class="hs-accordion-active:rotate-180 transition-transform duration-300 w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+          </button>
+          <div id="hs-collapse-case-2" class="hs-accordion-content hidden w-full overflow-hidden transition-[height] duration-300" aria-labelledby="hs-case-2">
+            <div class="p-6 pt-0 space-y-4">
+              <p class="text-gray-700 dark:text-gray-300" data-ref="https://www.linkedin.com/pulse/optimization-gone-wrong-metrics-vs-meaning-andre-oc5ye|134">Perhaps no corporate case study better illustrates the catastrophic consequences of metric-driven culture than the Wells Fargo account fraud scandal, which came to light in 2016.</p>
+              <p class="text-gray-700 dark:text-gray-300" data-ref="https://www.linkedin.com/pulse/optimization-gone-wrong-metrics-vs-meaning-andre-oc5ye|134">The scandal involved employees opening millions of unauthorized accounts to meet aggressive sales targets, ultimately resulting in billions in fines and a severely damaged reputation.</p>
+              <div class="pl-4 pr-3 py-3 border-l-4 border-red-500 bg-red-50/40 dark:bg-red-900/30 rounded-r-lg">
+                <p class="text-sm font-medium text-red-900 dark:text-red-100 leading-relaxed" data-ref="https://www.linkedin.com/pulse/optimization-gone-wrong-metrics-vs-meaning-andre-oc5ye|134">
+                  <i data-lucide="octagon-alert" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                    Critical failure: The pursuit of sales metrics led to widespread unethical behavior, demonstrating how over-optimization can corrupt organizational culture entirely.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+          <!-- Amazon Warehouse Case Study -->
+        <div class="hs-accordion card-interactive bg-white/80 backdrop-blur-sm dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+          <button class="hs-accordion-toggle w-full flex justify-between items-center p-4 text-left hover:bg-primary-50 dark:hover:bg-gray-700/50 transition-colors rounded-xl" id="hs-case-3">
+            <div class="flex items-center space-x-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+                <i data-lucide="package" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+              </div>
+              <span class="font-semibold text-lg text-primary-700 dark:text-primary-300">Amazon's 150% Warehouse Turnover Rate</span>
+            </div>
+            <i data-lucide="chevron-down" class="hs-accordion-active:rotate-180 transition-transform duration-300 w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+          </button>
+          <div id="hs-collapse-case-3" class="hs-accordion-content hidden w-full overflow-hidden transition-[height] duration-300" aria-labelledby="hs-case-3">
+            <div class="p-6 pt-0 space-y-4">
+              <p class="text-gray-700 dark:text-gray-300" data-ref="https://www.scribd.com/document/894019229/Amazon-Case-Study|139">This case study critically examines Amazon's labor practices, highlighting a troubling
+                <span class="mx-1 px-1.5 py-0.5 rounded-md bg-primary-100 dark:bg-primary-900/30 text-primary-800 dark:text-primary-300 font-semibold text-sm">150%</span>
+                  annual turnover rate among warehouse workers, which raises serious concerns about working conditions.
+              </p>
+              <p class="text-gray-700 dark:text-gray-300" data-ref="https://www.researchgate.net/publication/372004796_An_Analysis_of_Amazon's_High_Turnover_Rate|145">Amazon's high turnover rate is analyzed from two aspects (external environment and internal environment) by using PEST and SWOT models, revealing systemic issues in their optimization strategies.</p>
+              <div class="pl-4 pr-3 py-3 border-l-4 border-amber-500 bg-amber-50/40 dark:bg-amber-900/30 rounded-r-lg">
+                <p class="text-sm font-medium text-amber-900 dark:text-amber-100 leading-relaxed" data-ref="https://www.scribd.com/document/894019229/Amazon-Case-Study|139">
+                  <i data-lucide="circle-alert" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                    Sustainability concern: Such high turnover indicates that efficiency gains may come at the expense of human capital, creating long-term organizational vulnerabilities.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+          <!-- Uber Case Study -->
+        <div class="hs-accordion card-interactive bg-white/80 backdrop-blur-sm dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+          <button class="hs-accordion-toggle w-full flex justify-between items-center p-4 text-left hover:bg-primary-50 dark:hover:bg-gray-700/50 transition-colors rounded-xl" id="hs-case-4">
+            <div class="flex items-center space-x-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+                <i data-lucide="car" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+              </div>
+              <span class="font-semibold text-lg text-primary-700 dark:text-primary-300">Uber's Toxic Startup Culture</span>
+            </div>
+            <i data-lucide="chevron-down" class="hs-accordion-active:rotate-180 transition-transform duration-300 w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+          </button>
+          <div id="hs-collapse-case-4" class="hs-accordion-content hidden w-full overflow-hidden transition-[height] duration-300" aria-labelledby="hs-case-4">
+            <div class="p-6 pt-0 space-y-4">
+              <p class="text-gray-700 dark:text-gray-300" data-ref="https://www.researchgate.net/publication/332531033_Uber_Technologies_Inc_Accountability_in_Corporate_Culture|90">Uber, the popular car-sharing company, faces internal and external scrutiny for its toxic start-up corporate culture, insensitivity toward drivers and riders.</p>
+              <p class="text-gray-700 dark:text-gray-300" data-ref="https://www.linkedin.com/posts/russleads_in-2017-ubers-culture-was-falling-apart-activity-7472271755680591873-DThM|91">In 2017, Uber's culture was falling apart in public. Instead of hiring a new boss to fix it, the company brought in a Harvard professor to address the systemic issues.</p>
+              <div class="pl-4 pr-3 py-3 border-l-4 border-red-500 bg-red-50/40 dark:bg-red-900/30 rounded-r-lg">
+                <p class="text-sm font-medium text-red-900 dark:text-red-100 leading-relaxed" data-ref="https://www.researchgate.net/publication/332531033_Uber_Technologies_Inc_Accountability_in_Corporate_Culture|90">
+                  <i data-lucide="octagon-alert" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                    Cultural breakdown: The case demonstrates how relentless optimization without regard for human factors can destroy organizational trust and reputation.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+    <!-- Diagnostics Section -->
+  <section id="diagnostics" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">The One-Wheeled Organization Test: Diagnostic Tools</h2>
+      <p class="text-gray-700 dark:text-gray-300 mb-10 leading-relaxed">Effective organizational diagnostics require comprehensive assessment tools that can identify imbalances before they lead to systemic failures. The following diagnostic frameworks provide structured approaches to evaluating organizational health.</p>
+      <div class="grid md:grid-cols-2 gap-8 items-start mb-12">
+        <div class="space-y-6">
+          <h3 class="text-2xl font-semibold text-primary-700 dark:text-primary-300" data-ref="https://www.mckinsey.com/solutions/orgsolutions/overview/organizational-health-index|68">McKinsey Organizational Health Index (OHI)</h3>
+          <p class="text-gray-700 dark:text-gray-300">The Organizational Health Index ties organizational health to performance, measuring how well an organization aligns around a common direction, adapts to change, and executes against priorities.</p>
+          <p class="text-gray-700 dark:text-gray-300" data-ref="https://www.mckinsey.com/~/media/mckinsey/dotcom/client_service/risk/pdfs/organizational%20health%20indexpsp.ashx|70">The Organizational Health Index solution provides detailed findings for how your organization is performing on the nine elements of health, related to culture, leadership, and execution.</p>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed" data-ref="https://www.mckinsey.com/about-us/new-at-mckinsey-blog/mckinsey-organizational-health-survey-now-available-for-free-to-nonprofits-around-the-world|86">
+              <i data-lucide="circle-check" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                McKinsey's Organizational Health Index has helped strengthen over 2,500 companies worldwide.
+            </p>
+          </div>
+        </div>
+        <img src="https://cdn.qwenlm.ai/b99e6e65-a94a-4750-a10e-39d56cee7bbe/d925deda-ebcb-4f88-985f-344efa29fbd8/b1d3e872-19ed-42e0-85c6-f3123b0a73f1.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiYjk5ZTZlNjUtYTk0YS00NzUwLWExMGUtMzlkNTZjZWU3YmJlIiwicmVzb3VyY2VfaWQiOiJkOTI1ZGVkYS1lYmNiLTRmODgtOTg1Zi0zNDRlZmEyOWZiZDgiLCJyZXNvdXJjZV9jaGF0X2lkIjpudWxsfQ.UXvM4jTcryM_qDapg2cLhN5tGsKk0R6MWXAokQG7RMY" alt="A modern diagnostic dashboard interface displayed on a laptop screen. The screen background is a clean white surface (hex #FFFFFF). The dashboard features a large circular progress indicator in the center with a gradient ring transitioning from deep blue (hex #1E3A8A) at the bottom to bright orange (hex #FF6B35) at the top, indicating organizational health percentage. Inside the circle, bold white text displays '85%' with a smaller subtitle 'Organizational Health Index' in gray (hex #6B7280). Surrounding the central circle are nine evenly spaced circular icons arranged in a radial pattern, each representing one of the nine OHI dimensions. Icons use flat design with white backgrounds and orange accents (hex #FF6B35). Below the central circle, a horizontal bar chart shows performance scores across dimensions with bars in varying shades of blue and orange. The overall color scheme uses warm oranges (hex #FF6B35) as the primary accent against cool blues (hex #1E3A8A) and grays (hex #6B7280), creating a professional business analytics aesthetic. The laptop rests on a wooden desk surface with natural wood grain texture in light brown tones (hex #D4A574). Ambient lighting creates subtle shadows beneath the laptop, emphasizing the three-dimensional presentation." class="w-full rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mb-12">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4" data-ref="https://pmc.ncbi.nlm.nih.gov/articles/PMC3680147/|34">Performance Diagnostic Checklist (PDC)</h3>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-3">The Performance Diagnostic Checklist is an informant assessment used to identify variables that may impact poor performance, particularly valuable for human-service organizations.</p>
+          <p class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.researchgate.net/publication/261985263_An_Assessment-based_Solution_to_a_Human-Service_Employee_Performance_Problem_An_Initial_Evaluation_of_the_Performance_Diagnostic_Checklist_-_Human_Services|35">Guided by the principles of organizational behavior management, the checklist evaluates four domains: (a) training, (b) task clarification and prompting, (c) feedback, and (d) consequences.</p>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4" data-ref="https://www.tandfonline.com/doi/abs/10.1080/01608061.2023.2230945|37">Self-Assessment Tools</h3>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-3">Self-assessment tools enable organizations to evaluate their own health literacy and performance, providing a foundation for continuous improvement.</p>
+          <p class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.mdpi.com/1660-4601/17/24/9497|31">The goal is to develop a self-assessment tool that enables primary care organizations to assess and improve their level of health literacy.</p>
+        </div>
+      </div>
+      <div class="pl-4 pr-3 py-3 border-l-4 border-amber-500 bg-amber-50/40 dark:bg-amber-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-amber-900 dark:text-amber-100 leading-relaxed" data-ref="https://www.scribd.com/document/95823624/organisatinal-analsis|6">
+          <i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+            Organizational diagnosis involves analyzing an organization to identify strengths and weaknesses, serving as a critical first step toward addressing over-optimization.
+        </p>
+      </div>
+    </div>
+  </section>
+    <!-- Leadership Section -->
+  <section id="leadership" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">Leadership Principles for Humane Optimization</h2>
+      <p class="text-gray-700 dark:text-gray-300 mb-10 leading-relaxed">Effective leadership in over-optimized environments requires a fundamental shift from purely metric-driven approaches to human-centered practices that preserve organizational health while maintaining performance.</p>
+      <div class="grid md:grid-cols-2 gap-8 mb-12">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-4 mb-4">
+            <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="smile" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300" data-ref="https://www.linkedin.com/posts/kerry-b-mitchell-tonks_i-kpis-the-concept-of-metrics-used-in-the-activity-7417449222255583233-4p-n|10">Recognition &amp; Feedback</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300">People want to know they're seen. Praise wins, constructive feedback grows. Leaders must balance recognition with developmental feedback to maintain engagement.</p>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-4 mb-4">
+            <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="heart-handshake" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300" data-ref="https://www.linkedin.com/posts/kerry-b-mitchell-tonks_i-kpis-the-concept-of-metrics-used-in-the-activity-7417449222255583233-4p-n|10">Empathy &amp; Understanding</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300">Show that you hear and understand. Empathetic leadership builds trust and creates psychological safety, essential for organizational resilience.</p>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-4 mb-4">
+            <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="target" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300" data-ref="https://www.linkedin.com/top-content/business-strategy/business-strategy-metrics/performance-metrics-that-help-shape-business-decisions/|28">Monitor Early Warning Signs</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300">Pay attention to leading metrics like employee engagement, customer feedback, and process changes, as these can reveal underlying organizational issues before they escalate.</p>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-4 mb-4">
+            <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300" data-ref="https://www.researchgate.net/publication/369562500_Indicators_as_early_warning_signal_performance_to_solve_underlying_safety_problem_before_they_emerge_as_accident_risks|94">Leading Indicators for Safety</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300">Using leading indicators to measure and assess an organization's safety performance is a proactive approach to management that prevents incidents before they occur.</p>
+        </div>
+      </div>
+      <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed" data-ref="https://www.mckinsey.com/quarterly/the-five-fifty/five-fifty-a-human-centric-approach-to-ceo-leadership|170">
+          <i data-lucide="star" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+            Successful CEOs constantly reinvent themselves. Adopting an "inside out" approach that focuses on human-centered leadership is essential for sustainable organizational success.
+        </p>
+      </div>
+    </div>
+  </section>
+    <!-- Tools & Resources Section -->
+  <section id="tools" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">Cheatsheets &amp; Checklists for Humane Optimization</h2>
+      <p class="text-gray-700 dark:text-gray-300 mb-10 leading-relaxed">Practical tools and resources to help organizations implement balanced optimization strategies and maintain organizational health.</p>
+      <div class="hs-accordion-group space-y-4"><!-- Cheatsheet 1 -->
+        <div class="hs-accordion card-interactive bg-white/80 backdrop-blur-sm dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+          <button class="hs-accordion-toggle w-full flex justify-between items-center p-4 text-left hover:bg-primary-50 dark:hover:bg-gray-700/50 transition-colors rounded-xl" id="hs-tool-1">
+            <div class="flex items-center space-x-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+                <i data-lucide="clipboard-list" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+              </div>
+              <span class="font-semibold text-lg text-primary-700 dark:text-primary-300">Balanced Metrics Assessment Checklist</span>
+            </div>
+            <i data-lucide="chevron-down" class="hs-accordion-active:rotate-180 transition-transform duration-300 w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+          </button>
+          <div id="hs-collapse-tool-1" class="hs-accordion-content hidden w-full overflow-hidden transition-[height] duration-300" aria-labelledby="hs-tool-1">
+            <div class="p-6 pt-0 space-y-3">
+              <p class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.scirp.org/journal/paperinformation?paperid=130918|29">This research explores the pivotal role of Key Performance Indicators (KPIs) in aligning with strategic objectives to enhance overall business performance.</p>
+              <ul class="list-disc list-inside space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                <li data-ref="https://www.linkedin.com/pulse/why-most-businesses-still-obsessed-wrong-metrics-bryony-thomas-pcoxe|16">Avoid obsessing with a single metric like ROI; diversify performance indicators</li>
+                <li data-ref="https://www.linkedin.com/pulse/why-most-businesses-still-obsessed-wrong-metrics-bryony-thomas-pcoxe|16">Consider engagement rates, conversion rates, and cost per acquisition as complementary metrics</li>
+                <li data-ref="https://www.linkedin.com/top-content/business-strategy/business-strategy-metrics/performance-metrics-that-help-shape-business-decisions/|28">Monitor leading metrics like employee engagement and customer feedback</li>
+                <li data-ref="https://pmc.ncbi.nlm.nih.gov/articles/PMC10591122/|47">Design metrics with consideration for unintended consequences</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+          <!-- Cheatsheet 2 -->
+        <div class="hs-accordion card-interactive bg-white/80 backdrop-blur-sm dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+          <button class="hs-accordion-toggle w-full flex justify-between items-center p-4 text-left hover:bg-primary-50 dark:hover:bg-gray-700/50 transition-colors rounded-xl" id="hs-tool-2">
+            <div class="flex items-center space-x-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+                <i data-lucide="activity" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+              </div>
+              <span class="font-semibold text-lg text-primary-700 dark:text-primary-300">Organizational Health Audit Framework</span>
+            </div>
+            <i data-lucide="chevron-down" class="hs-accordion-active:rotate-180 transition-transform duration-300 w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+          </button>
+          <div id="hs-collapse-tool-2" class="hs-accordion-content hidden w-full overflow-hidden transition-[height] duration-300" aria-labelledby="hs-tool-2">
+            <div class="p-6 pt-0 space-y-3">
+              <p class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://action.deloitte.com/insight/4390/the-importance-of-proactive-organizational-health-assessments|51">Initiating a proactive organizational assessment can help examine the health of your organization, drive changes for good health practices, and prevent deterioration.</p>
+              <ul class="list-disc list-inside space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                <li data-ref="https://www.deloitte.com/us/en/services/consulting/blogs/human-capital/initiating-organizational-assessments.html|52">Is your labor spend aligned to your strategic priorities?</li>
+                <li data-ref="https://www.deloitte.com/us/en/services/consulting/blogs/human-capital/initiating-organizational-assessments.html|52">Are you measuring the right organizational health indicators?</li>
+                <li data-ref="https://action.deloitte.com/insight/4390/the-importance-of-proactive-organizational-health-assessments|51">Do you have systems for continuous monitoring and improvement?</li>
+                <li data-ref="https://action.deloitte.com/insight/4390/the-importance-of-proactive-organizational-health-assessments|51">Are you addressing root causes rather than symptoms?</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+          <!-- Cheatsheet 3 -->
+        <div class="hs-accordion card-interactive bg-white/80 backdrop-blur-sm dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+          <button class="hs-accordion-toggle w-full flex justify-between items-center p-4 text-left hover:bg-primary-50 dark:hover:bg-gray-700/50 transition-colors rounded-xl" id="hs-tool-3">
+            <div class="flex items-center space-x-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+                <i data-lucide="shield-alert" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+              </div>
+              <span class="font-semibold text-lg text-primary-700 dark:text-primary-300">Red Flags Identification Guide</span>
+            </div>
+            <i data-lucide="chevron-down" class="hs-accordion-active:rotate-180 transition-transform duration-300 w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+          </button>
+          <div id="hs-collapse-tool-3" class="hs-accordion-content hidden w-full overflow-hidden transition-[height] duration-300" aria-labelledby="hs-tool-3">
+            <div class="p-6 pt-0 space-y-3">
+              <p class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.linkedin.com/pulse/organizational-red-flags-aviation-safety-early-sms-ali-ardestani-b5hif|53">This paper refines the operational definition of red flags by integrating real-world airline examples, categorizing them into process, cultural, and structural indicators.</p>
+              <ul class="list-disc list-inside space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                <li data-ref="https://www.linkedin.com/pulse/organizational-red-flags-aviation-safety-early-sms-ali-ardestani-b5hif|53">Process red flags: Inadequate procedures, poor communication protocols</li>
+                <li data-ref="https://www.linkedin.com/pulse/organizational-red-flags-aviation-safety-early-sms-ali-ardestani-b5hif|53">Cultural red flags: Blame culture, resistance to feedback</li>
+                <li data-ref="https://www.linkedin.com/pulse/organizational-red-flags-aviation-safety-early-sms-ali-ardestani-b5hif|53">Structural red flags: Inadequate resources, outdated systems</li>
+                <li data-ref="https://www.linkedin.com/pulse/efficiency-trap-when-speed-increases-quality-andre-ktp5e|144">Metric fixation: Disproportionate focus on specific KPIs at the expense of broader health</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed" data-ref="https://www.deloitte.com/us/en/services/audit-assurance/articles/selfassess-tools.html|123">
+          <i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+            Navigate key organizational milestones and challenges with free, easy-to-use self-assessment tools that provide objective insights into your organization's health.
+        </p>
+      </div>
+    </div>
+  </section>
+    <!-- Conclusion Section -->
+  <section id="conclusion" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">Conclusion: Riding the Balanced Path Forward</h2>
+      <div class="space-y-6">
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed" data-ref="https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/organizational-health-is-still-the-key-to-long-term-performance|4">Organizational health remains the strongest predictor of value creation and a critical factor in sustained competitive advantage. The research presented in this guidebook demonstrates that over-optimization—while initially appearing beneficial—can fundamentally undermine the very foundations of organizational success.</p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed" data-ref="https://www.linkedin.com/pulse/dark-side-efficiency-how-over-optimization-can-hurt-quiroz-yanez-z2cpe|1">While efficiency is crucial for business success, over-optimization can have unintended consequences that hurt customer satisfaction and employee wellbeing. The case studies of Southwest Airlines, Wells Fargo, Amazon, and Uber illustrate how the pursuit of narrow metrics can lead to catastrophic failures that far outweigh any short-term gains.</p>
+        <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+          <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed" data-ref="https://bcghendersoninstitute.com/resilience-vs-efficiency-calibrating-the-tradeoff/|100">
+            <i data-lucide="trending-up" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              Leaders can make more effective tradeoffs between resilience and efficiency and position their organizations to win in the long term by embracing balanced optimization strategies.
+          </p>
+        </div>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed" data-ref="https://www.linkedin.com/top-content/recruitment-hr/employee-retention-strategies/strategies-for-creating-a-human-centric-workplace/|8">Strategies for creating a human-centric workplace focus on designing environments, systems, and processes that support employee well-being and meaningful work. This approach recognizes that sustainable performance emerges from the intersection of efficiency and humanity, not from the sacrifice of one for the other.</p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed" data-ref="https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/healthy-organizations-keep-winning-but-the-rules-are-changing-fast|116">The rules of organizational success are changing rapidly. Authoritative leadership no longer predicts organizational health, while decisive leadership combined with empowering practices becomes increasingly important for maintaining balance in over-optimized environments.</p>
+        <div class="mt-8 p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">Key Takeaways</h3>
+          <ul class="space-y-3 text-gray-700 dark:text-gray-300">
+            <li class="flex items-start">
+              <i data-lucide="circle-check" class="w-5 h-5 text-primary-600 dark:text-primary-400 mr-3 mt-0.5 flex-shrink-0"></i>
+              <span data-ref="https://pmc.ncbi.nlm.nih.gov/articles/PMC12705562/|2">Use the Five Dimensions of Organizational Health framework to assess and maintain balance across awareness, relations, appreciation, communication, engagement, and persona.</span>
+            </li>
+            <li class="flex items-start">
+              <i data-lucide="circle-check" class="w-5 h-5 text-primary-600 dark:text-primary-400 mr-3 mt-0.5 flex-shrink-0"></i>
+              <span data-ref="https://www.mckinsey.com/solutions/orgsolutions/overview/organizational-health-index|68">Implement comprehensive diagnostic tools like the McKinsey Organizational Health Index to identify imbalances before they lead to systemic failures.</span>
+            </li>
+            <li class="flex items-start">
+              <i data-lucide="circle-check" class="w-5 h-5 text-primary-600 dark:text-primary-400 mr-3 mt-0.5 flex-shrink-0"></i>
+              <span data-ref="https://www.linkedin.com/posts/kerry-b-mitchell-tonks_i-kpis-the-concept-of-metrics-used-in-the-activity-7417449222255583233-4p-n|10">Adopt human-centered leadership principles that emphasize recognition, empathy, and proactive monitoring of early warning signs.</span>
+            </li>
+            <li class="flex items-start">
+              <i data-lucide="circle-check" class="w-5 h-5 text-primary-600 dark:text-primary-400 mr-3 mt-0.5 flex-shrink-0"></i>
+              <span data-ref="https://pmc.ncbi.nlm.nih.gov/articles/PMC10591122/|47">Design metrics thoughtfully, considering potential unintended consequences and ensuring alignment with broader organizational health.</span>
+            </li>
+          </ul>
+        </div>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed" data-ref="https://ecampusontario.pressbooks.pub/educationleadershipmanagement/chapter/1-5-use-of-metaphors-to-understand-organizational-complexity/|15">The Pierogi Unicycle metaphor serves as a powerful reminder that while optimization can provide speed and efficiency, maintaining balance across all dimensions of organizational health is essential for long-term sustainability and success. Organizations that master this balance will be best positioned to thrive in an increasingly complex and dynamic business environment.</p>
+      </div>
+    </div>
+  </section>
+</main>
+  <!-- Footer -->
+<footer class="bg-primary-700 dark:bg-gray-950 text-white py-12">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="text-lg font-semibold mb-4">About This Research</h3>
+        <p class="text-sm text-primary-100 dark:text-gray-400">A comprehensive guidebook exploring over-optimization in business organizations through the Pierogi Unicycle metaphor, developed for general business audiences.</p>
+      </div>
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Key Topics</h3>
+        <ul class="text-sm text-primary-100 dark:text-gray-400 space-y-2">
+          <li>Organizational Health Framework</li>
+          <li>Case Studies &amp; Analysis</li>
+          <li>Diagnostic Tools</li>
+          <li>Leadership Principles</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Resources</h3>
+        <ul class="text-sm text-primary-100 dark:text-gray-400 space-y-2">
+          <li>Cheatsheets &amp; Checklists</li>
+          <li>Self-Assessment Tools</li>
+          <li>Diagnostic Frameworks</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-8 pt-8 border-t border-primary-600 dark:border-gray-800 text-center text-sm text-primary-100 dark:text-gray-400">
+      <p>© 2024 The Pierogi Unicycle Research Project. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+  <!-- Citation System Script -->
+<script>function initCitationSystem() {
+      let i = 1, map = new Map();
+      document.querySelectorAll('[data-ref]').forEach(el => {
+        if (el.dataset.citationProcessed) return;
+        const raw = (el.getAttribute('data-ref')||'').trim();
+        if (!raw) return;
+        const parts = raw.split('|');
+        const url = parts[0].trim();
+        const idx = (parts[1]||'').trim() || map.get(raw) || (map.set(raw, String(i)), String(i++));
+        if (!el.textContent || !el.textContent.trim()) { el.dataset.citationProcessed = 'true'; return; }
+        const btn = document.createElement('sup'); btn.textContent = String(idx);
+        Object.assign(btn.style, { fontSize:'8px', color:'#fff', cursor:'pointer', top: '1px', fontWeight:'bold', backgroundColor:'#0284c7', borderRadius:'50%', transition:'all .15s', userSelect:'none', minWidth:'19px', height:'19px', marginLeft:'6px', display:'inline-flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 3px rgba(0,0,0,.2)', lineHeight:'1'});
+        btn.addEventListener('mouseenter', ()=> Object.assign(btn.style, { backgroundColor:'#0369a1', transform:'scale(1.12)' }));
+        btn.addEventListener('mouseleave', ()=> Object.assign(btn.style, { backgroundColor:'#0284c7', transform:'scale(1)' }));
+        btn.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); window.open(url, '_blank'); });
+        el.appendChild(btn); el.dataset.citationProcessed = 'true';
+      });
+    }</script>
+  <!-- Initialize Libraries -->
+<script>document.addEventListener('DOMContentLoaded', function() {
+      // Initialize AOS
+      AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100
+      });
+      // Initialize Lucide icons
+      lucide.createIcons();
+      // Initialize Preline components
+      setTimeout(() => {
+        window.HSStaticMethods.autoInit();
+      }, 100);
+      // Initialize citation system
+      initCitationSystem();
+      // Progress bar functionality
+      const progressBar = document.getElementById('progressBar');
+      function updateProgressBar() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrollPercent = (scrollTop / docHeight) * 100;
+        progressBar.style.width = scrollPercent + '%';
+      }
+      window.addEventListener('scroll', updateProgressBar);
+      window.addEventListener('scroll', updateActiveNav);
+      updateProgressBar();
+      updateActiveNav();
+    });</script>
